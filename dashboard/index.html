@@ -8,6 +8,7 @@
   <script src="dashboard.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#controls">Skip to chart filters</a>
   <header><div class="wrap mast"><span>Reveal SEEDS</span><span>FMCSA research</span></div></header>
   <main class="wrap">
     <h1>Motor carrier activity</h1>
@@ -27,7 +28,9 @@
         <label id="trendControl">Time grouping<select id="grouping"><option value="annual">Annual</option><option value="monthly">Monthly</option><option value="seasonal">Calendar month</option></select></label>
         <label id="carrierControl" hidden>Compare by<select id="dimension"><option value="fleet">Power units</option><option value="operation">Carrier operation</option></select></label>
         <label id="categoryControl" hidden>Carrier group<select id="category"></select></label>
+        <button id="reset" type="button">Reset all filters</button>
       </form>
+      <p id="scope" class="scope" role="status"></p>
       <div class="metrics" aria-live="polite">
         <div><span id="metricLabel"></span><strong id="recordCount"></strong></div>
         <div><span id="monthsLabel">Months with records</span><strong id="monthsSeen"></strong></div>
@@ -35,9 +38,10 @@
       </div>
       <section class="panel" aria-labelledby="figureTitle">
         <h2 id="figureTitle"></h2><p id="figureNote" class="sub"></p>
-        <div id="chart"></div>
+        <div id="chart" aria-hidden="true"></div>
+        <p id="linkage" class="sub"></p>
         <p id="coverage" class="note"></p>
-        <details><summary>View chart data</summary><div class="table-scroll"><table id="rows"></table></div></details>
+        <details><summary>View exact values and coverage</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Chart data; scroll for all rows"><table id="rows"></table></div></details>
       </section>
       <details class="methods"><summary>Source and definitions</summary>
         <p id="dates"></p>

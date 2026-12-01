@@ -1,2 +1,5 @@
 *.csv filter=lfs diff=lfs merge=lfs -text
 *.parquet filter=lfs diff=lfs merge=lfs -text
+docs/presentation/figures/*.svg text eol=lf
+docs/presentation/figures/manifest.json text eol=lf
+docs/dashboard/national-validation.json text eol=lf

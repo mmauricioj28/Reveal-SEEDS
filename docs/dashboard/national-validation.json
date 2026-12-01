@@ -1,0 +1,54 @@
+{
+  "activity_groups": 7696,
+  "carrier_groups": 108,
+  "carrier_years": 1569209,
+  "checked_groups": {
+    "linkage_cells": 18598,
+    "source_month": 147,
+    "source_month_jurisdiction": 7696,
+    "source_year": 13,
+    "source_year_jurisdiction": 696,
+    "year_fleet": 68,
+    "year_operation": 40
+  },
+  "checks_passed": true,
+  "coverage": {
+    "crash": {
+      "max": "2025-12-31",
+      "min": "2016-01-01"
+    },
+    "inspection": {
+      "max": "2025-12-31",
+      "min": "2023-10-30"
+    }
+  },
+  "distinct_event_carriers": 773094,
+  "executed_at": "2026-12-01T03:28:50.507308+00:00",
+  "export_manifest_sha256": "8082f09300aaefc98d4ffb31ff75cdb9cbdcb4d42bb513c0136372d6611f097c",
+  "linkage_groups": 18598,
+  "raw_inputs_sha256": {
+    "census": "69b0436f9b36a3fa9f0351ae562f972976378a962b47ab63ad3b1f1e8a82cd00",
+    "crash": "7bc632006f33f29b9b4337ba156f442c858838c192a036c70813f5507d1c03a6",
+    "inspection": "aae81c53662b7765af38fba500be87e4e65853a9c19d73a1aa3bc4e1728386a5"
+  },
+  "record_totals": {
+    "crash": {
+      "matched": 1445220,
+      "unidentified": 401579,
+      "unmatched": 22154
+    },
+    "inspection": {
+      "matched": 5851766,
+      "unidentified": 0,
+      "unmatched": 307
+    }
+  },
+  "scope": "All raw records; no excluded/duplicate-input runs supported. Activity grain includes source, year, month, jurisdiction and linkage. Each carrier dimension reconciled independently.",
+  "snapshot_id": "0fd4457bc8bf379f1e197b83505228f388b15cb926c6fc4fdf5c4697b18ea57a",
+  "source_rows": {
+    "census": 4523548,
+    "crash": 1868953,
+    "inspection": 5852073
+  },
+  "version": 1
+}

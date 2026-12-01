@@ -1,17 +1,20 @@
 """Exercise the public exporter with small, synthetic integrated Parquet files."""
 
 import csv
+import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from dashboard.export import export
+from dashboard.export import export, extract, rows
 
 
 MONTHLY = "monthly_activity"
@@ -126,7 +129,7 @@ class DashboardExportTests(unittest.TestCase):
         subprocess.run([sys.executable, "-m", "dashboard.export", "--run-dir", str(self.run_dir),
                         "--receipt", str(self.receipt_path), "--output-dir", str(other)],
                        check=True, capture_output=True, text=True)
-        for name in ("activity.csv", "carriers.csv", "calendar.csv", "dashboard.json"):
+        for name in ("activity.csv", "carriers.csv", "calendar.csv", "dashboard.json", "manifest.json"):
             content = (self.output / name).read_bytes()
             self.assertEqual(content, (other / name).read_bytes())
             self.assertNotIn(b"\r\n", content)
@@ -240,3 +243,108 @@ class DashboardExportTests(unittest.TestCase):
         self.assertEqual(data["activity"], [])
         self.assertEqual(data["carriers"], [])
         self.assertIsNone(data["snapshot"]["coverage"]["inspection"]["min"])
+
+    def test_manifest_identifies_the_exact_published_files(self):
+        data = self.generate()
+        manifest = json.loads((self.output / "manifest.json").read_text())
+        self.assertEqual((manifest["version"], manifest["snapshot_id"]), (1, data["snapshot"]["id"]))
+        self.assertEqual(set(manifest["files"]), {"activity.csv", "calendar.csv", "carriers.csv", "dashboard.json"})
+        for name, entry in manifest["files"].items():
+            contents = (self.output / name).read_bytes()
+            self.assertEqual(entry["sha256"], hashlib.sha256(contents).hexdigest())
+            self.assertEqual(entry["bytes"], len(contents))
+            if name.endswith(".csv"):
+                with (self.output / name).open(newline="", encoding="utf-8") as handle:
+                    self.assertEqual(entry["rows"], len(list(csv.DictReader(handle))))
+        for name, path in (("run_metadata", self.run_dir / "run_metadata.json"),
+                           ("integration_validation", self.run_dir / "integration_validation.json"),
+                           ("receipt", self.receipt_path)):
+            self.assertEqual(manifest["input_documents_sha256"][name], hashlib.sha256(path.read_bytes()).hexdigest())
+
+    def test_all_input_files_must_remain_unchanged_even_when_size_and_time_match(self):
+        paths = [self.run_dir / (name + ".parquet") for name in SCHEMAS]
+        paths += [self.run_dir / "run_metadata.json", self.run_dir / "integration_validation.json", self.receipt_path]
+        for path in paths:
+            with self.subTest(path=path.name):
+                contents, before = path.read_bytes(), path.stat()
+
+                def mutate_after_read(*args):
+                    result = extract(*args)
+                    path.write_bytes(contents[:-1] + (b" " if contents[-1:] != b" " else b"\n"))
+                    os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))
+                    return result
+
+                try:
+                    with patch("dashboard.export.extract", side_effect=mutate_after_read):
+                        with self.assertRaisesRegex(ValueError, "changed during export"):
+                            self.generate()
+                    self.assertFalse(self.output.exists())
+                finally:
+                    path.write_bytes(contents)
+
+    def test_invalid_coverage_dates_and_count_types(self):
+        original = dict(self.receipt["coverage"]["inspection"])
+        for field, invalid in (("min", "2025-04-31"), ("min", "20250417"), ("max", "2025-03-31"),
+                               ("min", None), ("unobserved_month_count", 23.0)):
+            with self.subTest(field=field, invalid=invalid):
+                self.receipt["coverage"]["inspection"] = {**original, field: invalid}
+                self.write_sources()
+                self.assert_rejected()
+
+    def test_receipt_counts_reject_boolean_and_fractional_values(self):
+        for invalid in (True, 4.0, -1):
+            with self.subTest(invalid=invalid):
+                self.checks["integrated_carrier_years"] = invalid
+                self.write_sources()
+                self.assert_rejected()
+        self.checks["integrated_carrier_years"] = 4
+        self.checks["inspection"]["matched_records"] = True
+        self.write_sources()
+        self.assert_rejected()
+
+    def test_missing_required_files_never_publish_an_export(self):
+        paths = [self.run_dir / (name + ".parquet") for name in SCHEMAS]
+        paths += [self.run_dir / "run_metadata.json", self.run_dir / "integration_validation.json", self.receipt_path]
+        for path in paths:
+            with self.subTest(path=path.name):
+                contents = path.read_bytes()
+                path.unlink()
+                try:
+                    with self.assertRaises(FileNotFoundError):
+                        self.generate()
+                    self.assertFalse(self.output.exists())
+                finally:
+                    path.write_bytes(contents)
+
+    def test_invalid_output_parent_and_failed_publication_leave_no_partial_export(self):
+        blocker = self.root / "file-instead-of-directory"
+        blocker.write_text("keep")
+        with self.assertRaises(OSError):
+            export(self.run_dir, self.receipt_path, blocker / "export")
+        self.assertEqual(blocker.read_text(), "keep")
+        before = set(self.root.iterdir())
+        with patch.object(Path, "rename", side_effect=PermissionError("publication denied")):
+            with self.assertRaisesRegex(PermissionError, "publication denied"):
+                self.generate()
+        self.assertFalse(self.output.exists())
+        self.assertEqual(set(self.root.iterdir()), before)
+
+    def test_each_carrier_dimension_is_reconciled_before_publication(self):
+        def lose_a_fleet_record(con, query, fields):
+            result = rows(con, query, fields)
+            if "dimension" in fields:
+                result[0]["crash_records"] += 1
+            return result
+
+        with patch("dashboard.export.rows", side_effect=lose_a_fleet_record):
+            with self.assertRaisesRegex(ValueError, "matched crash records do not reconcile"):
+                self.generate()
+        self.assertFalse(self.output.exists())
+
+    def test_nonstandard_jurisdictions_are_preserved(self):
+        self.rows[MONTHLY][0] = ("crash", 2024, 2, "ZZ", "PA", "matched", 2)
+        self.write_sources()
+        data = self.generate()
+        self.assertEqual(sum(r["matched"] for r in data["activity"] if r["state"] == "ZZ"), 2)
+        self.assertEqual(sum(sum(r[s] for s in ("matched", "unmatched", "unidentified"))
+                             for r in data["activity"] if r["source"] == "crash"), 19)

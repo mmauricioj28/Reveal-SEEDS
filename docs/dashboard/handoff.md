@@ -1,5 +1,7 @@
 # Research review and demonstration
 
+For the November 30 Week 9 refinements, use the [presentation and research handoff](../presentation/README.md), [fresh national audit](national-validation.json) and [validation record](week9-validation.md). They extend the original walkthrough below with reset controls, explicit population scope, output manifests and reproducible figures. The original baseline provenance remains recorded here.
+
 ## Repository and snapshot audit
 
 The dashboard branch starts at [main revision d6a1298](https://github.com/mmauricioj28/Reveal-SEEDS/tree/d6a1298d7df0ad1d62bc17583eecf99623e4ebb4). Two data routes are available. Their definitions determine which questions a figure can answer.

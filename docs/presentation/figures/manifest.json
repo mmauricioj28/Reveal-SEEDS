@@ -1,0 +1,1217 @@
+{
+  "figures": [
+    {
+      "aggregation": "Sum all linkage groups by calendar year; null when no month is observed.",
+      "caption": "Annual retained crash records, 2016\u20132025. Sum all linkage groups by calendar year; null when no month is observed. Observed counts do not establish exposure-adjusted risk or reasons for changes. Snapshot 0fd4457bc8bf379f1e197b83505228f388b15cb926c6fc4fdf5c4697b18ea57a.",
+      "caveat": "Observed counts do not establish exposure-adjusted risk or reasons for changes.",
+      "data": [
+        {
+          "label": "2016",
+          "months": 12,
+          "partial": false,
+          "value": 178161
+        },
+        {
+          "label": "2017",
+          "months": 12,
+          "partial": false,
+          "value": 182828
+        },
+        {
+          "label": "2018",
+          "months": 12,
+          "partial": false,
+          "value": 196568
+        },
+        {
+          "label": "2019",
+          "months": 12,
+          "partial": false,
+          "value": 194804
+        },
+        {
+          "label": "2020",
+          "months": 12,
+          "partial": false,
+          "value": 167613
+        },
+        {
+          "label": "2021",
+          "months": 12,
+          "partial": false,
+          "value": 197959
+        },
+        {
+          "label": "2022",
+          "months": 12,
+          "partial": false,
+          "value": 199395
+        },
+        {
+          "label": "2023",
+          "months": 12,
+          "partial": false,
+          "value": 187337
+        },
+        {
+          "label": "2024",
+          "months": 12,
+          "partial": false,
+          "value": 186191
+        },
+        {
+          "label": "2025",
+          "months": 12,
+          "partial": false,
+          "value": 178097
+        }
+      ],
+      "date_range": [
+        2016,
+        2025
+      ],
+      "files_sha256": {
+        "annual-crashes.png": "e10503640593c9d274c3e9ff570cd759f560326ec19e4f0cd806bf9b32889c40",
+        "annual-crashes.svg": "38a846789ef28102f0272261ff9a965f67189e31e23623a3b029533441a3fb39"
+      },
+      "filters": {
+        "dimension": null,
+        "source": "crash",
+        "state": null
+      },
+      "geographic_scope": "National; all recorded jurisdiction codes",
+      "id": "annual-crashes",
+      "research_question": "How does recorded crash volume vary by year?",
+      "source": "activity.csv",
+      "title": "Annual retained crash records",
+      "unit": "Retained crash records"
+    },
+    {
+      "aggregation": "Mean monthly count across observed occurrences; omit partial source boundary months.",
+      "caption": "Crash records by calendar month, 2016\u20132025. Mean monthly count across observed occurrences; omit partial source boundary months. Denominators are plotted in the exact data; means do not adjust for month length. Snapshot 0fd4457bc8bf379f1e197b83505228f388b15cb926c6fc4fdf5c4697b18ea57a.",
+      "caveat": "Denominators are plotted in the exact data; means do not adjust for month length.",
+      "data": [
+        {
+          "label": "Jan",
+          "months": 10,
+          "value": 16308.9
+        },
+        {
+          "label": "Feb",
+          "months": 10,
+          "value": 15150.7
+        },
+        {
+          "label": "Mar",
+          "months": 10,
+          "value": 15221.0
+        },
+        {
+          "label": "Apr",
+          "months": 10,
+          "value": 14125.4
+        },
+        {
+          "label": "May",
+          "months": 10,
+          "value": 14997.4
+        },
+        {
+          "label": "Jun",
+          "months": 10,
+          "value": 15189.0
+        },
+        {
+          "label": "Jul",
+          "months": 10,
+          "value": 14766.7
+        },
+        {
+          "label": "Aug",
+          "months": 10,
+          "value": 15871.8
+        },
+        {
+          "label": "Sep",
+          "months": 10,
+          "value": 15882.2
+        },
+        {
+          "label": "Oct",
+          "months": 10,
+          "value": 17401.5
+        },
+        {
+          "label": "Nov",
+          "months": 10,
+          "value": 15789.2
+        },
+        {
+          "label": "Dec",
+          "months": 10,
+          "value": 16191.5
+        }
+      ],
+      "date_range": [
+        2016,
+        2025
+      ],
+      "files_sha256": {
+        "calendar-month-crashes.png": "0d456ced8d212aba7578120e456333dcf2803720ab25b13a7140c5c4e4f0850f",
+        "calendar-month-crashes.svg": "11b49550d3e7074f69af50609f33729ecc4a2741d52ed4bf280a9716cdadf720"
+      },
+      "filters": {
+        "dimension": null,
+        "source": "crash",
+        "state": null
+      },
+      "geographic_scope": "National; all recorded jurisdiction codes",
+      "id": "calendar-month-crashes",
+      "research_question": "How do calendar-month volumes compare?",
+      "source": "activity.csv",
+      "title": "Crash records by calendar month",
+      "unit": "Mean records per included month"
+    },
+    {
+      "aggregation": "Sum all linkage groups by crash STATE; plot the largest 12; retain every code in the manifest.",
+      "caption": "Crash records by reported location, 2016\u20132025. Sum all linkage groups by crash STATE; plot the largest 12; retain every code in the manifest. Crash STATE differs from inspection REPORT_STATE and Census PHY_STATE; counts are not safety rankings. Snapshot 0fd4457bc8bf379f1e197b83505228f388b15cb926c6fc4fdf5c4697b18ea57a.",
+      "caveat": "Crash STATE differs from inspection REPORT_STATE and Census PHY_STATE; counts are not safety rankings.",
+      "data": [
+        {
+          "label": "TX",
+          "value": 212725
+        },
+        {
+          "label": "CA",
+          "value": 140256
+        },
+        {
+          "label": "FL",
+          "value": 101292
+        },
+        {
+          "label": "PA",
+          "value": 82632
+        },
+        {
+          "label": "IL",
+          "value": 79163
+        },
+        {
+          "label": "GA",
+          "value": 76187
+        },
+        {
+          "label": "NC",
+          "value": 74474
+        },
+        {
+          "label": "NY",
+          "value": 72251
+        },
+        {
+          "label": "OH",
+          "value": 69081
+        },
+        {
+          "label": "NJ",
+          "value": 62366
+        },
+        {
+          "label": "IN",
+          "value": 59629
+        },
+        {
+          "label": "MI",
+          "value": 59307
+        },
+        {
+          "label": "MO",
+          "value": 58978
+        },
+        {
+          "label": "VA",
+          "value": 49892
+        },
+        {
+          "label": "TN",
+          "value": 46259
+        },
+        {
+          "label": "AL",
+          "value": 43079
+        },
+        {
+          "label": "LA",
+          "value": 40419
+        },
+        {
+          "label": "MD",
+          "value": 37814
+        },
+        {
+          "label": "SC",
+          "value": 36112
+        },
+        {
+          "label": "OK",
+          "value": 33750
+        },
+        {
+          "label": "KY",
+          "value": 33557
+        },
+        {
+          "label": "AR",
+          "value": 30006
+        },
+        {
+          "label": "AZ",
+          "value": 29216
+        },
+        {
+          "label": "WI",
+          "value": 28302
+        },
+        {
+          "label": "MN",
+          "value": 25963
+        },
+        {
+          "label": "IA",
+          "value": 23327
+        },
+        {
+          "label": "WA",
+          "value": 23004
+        },
+        {
+          "label": "CO",
+          "value": 21516
+        },
+        {
+          "label": "MS",
+          "value": 20487
+        },
+        {
+          "label": "MA",
+          "value": 20434
+        },
+        {
+          "label": "KS",
+          "value": 19379
+        },
+        {
+          "label": "OR",
+          "value": 19101
+        },
+        {
+          "label": "CT",
+          "value": 17376
+        },
+        {
+          "label": "UT",
+          "value": 13499
+        },
+        {
+          "label": "NE",
+          "value": 12979
+        },
+        {
+          "label": "WY",
+          "value": 11336
+        },
+        {
+          "label": "WV",
+          "value": 11110
+        },
+        {
+          "label": "NM",
+          "value": 10063
+        },
+        {
+          "label": "ME",
+          "value": 8660
+        },
+        {
+          "label": "ID",
+          "value": 7946
+        },
+        {
+          "label": "NV",
+          "value": 7871
+        },
+        {
+          "label": "MT",
+          "value": 7725
+        },
+        {
+          "label": "DE",
+          "value": 6692
+        },
+        {
+          "label": "ND",
+          "value": 6236
+        },
+        {
+          "label": "NH",
+          "value": 4632
+        },
+        {
+          "label": "SD",
+          "value": 4258
+        },
+        {
+          "label": "DC",
+          "value": 2486
+        },
+        {
+          "label": "VT",
+          "value": 1927
+        },
+        {
+          "label": "RI",
+          "value": 1891
+        },
+        {
+          "label": "HI",
+          "value": 1765
+        },
+        {
+          "label": "AK",
+          "value": 353
+        },
+        {
+          "label": "PR",
+          "value": 158
+        },
+        {
+          "label": "GU",
+          "value": 13
+        },
+        {
+          "label": "VI",
+          "value": 12
+        },
+        {
+          "label": "AS",
+          "value": 4
+        },
+        {
+          "label": "MP",
+          "value": 3
+        }
+      ],
+      "date_range": [
+        2016,
+        2025
+      ],
+      "files_sha256": {
+        "crash-jurisdictions.png": "bccc1bf4860b34289daa6f6f0d745780eba8f39568889e2d73b8baa03769abe7",
+        "crash-jurisdictions.svg": "b2d758dc10d9deaf034405f98ef0c7cc8b46823b379da82062af75427f9d3773"
+      },
+      "filters": {
+        "dimension": null,
+        "source": "crash",
+        "state": null
+      },
+      "geographic_scope": "National; all recorded jurisdiction codes",
+      "id": "crash-jurisdictions",
+      "research_question": "Which crash locations have the most records?",
+      "source": "activity.csv",
+      "title": "Crash records by reported location",
+      "unit": "Retained crash records"
+    },
+    {
+      "aggregation": "One cell per requested month; mark absence and source date boundaries separately.",
+      "caption": "Inspection observation calendar, 2016\u20132025. One cell per requested month; mark absence and source date boundaries separately. A month with records does not establish complete reporting; absence is unknown activity. Snapshot 0fd4457bc8bf379f1e197b83505228f388b15cb926c6fc4fdf5c4697b18ea57a.",
+      "caveat": "A month with records does not establish complete reporting; absence is unknown activity.",
+      "data": [
+        {
+          "coverage": "unobserved",
+          "month": 1,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 2,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 3,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 4,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 5,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 6,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 7,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 8,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 9,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 10,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 11,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 12,
+          "year": 2016
+        },
+        {
+          "coverage": "unobserved",
+          "month": 1,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 2,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 3,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 4,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 5,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 6,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 7,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 8,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 9,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 10,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 11,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 12,
+          "year": 2017
+        },
+        {
+          "coverage": "unobserved",
+          "month": 1,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 2,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 3,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 4,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 5,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 6,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 7,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 8,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 9,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 10,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 11,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 12,
+          "year": 2018
+        },
+        {
+          "coverage": "unobserved",
+          "month": 1,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 2,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 3,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 4,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 5,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 6,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 7,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 8,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 9,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 10,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 11,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 12,
+          "year": 2019
+        },
+        {
+          "coverage": "unobserved",
+          "month": 1,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 2,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 3,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 4,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 5,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 6,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 7,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 8,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 9,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 10,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 11,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 12,
+          "year": 2020
+        },
+        {
+          "coverage": "unobserved",
+          "month": 1,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 2,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 3,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 4,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 5,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 6,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 7,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 8,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 9,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 10,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 11,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 12,
+          "year": 2021
+        },
+        {
+          "coverage": "unobserved",
+          "month": 1,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 2,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 3,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 4,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 5,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 6,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 7,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 8,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 9,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 10,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 11,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 12,
+          "year": 2022
+        },
+        {
+          "coverage": "unobserved",
+          "month": 1,
+          "year": 2023
+        },
+        {
+          "coverage": "unobserved",
+          "month": 2,
+          "year": 2023
+        },
+        {
+          "coverage": "unobserved",
+          "month": 3,
+          "year": 2023
+        },
+        {
+          "coverage": "unobserved",
+          "month": 4,
+          "year": 2023
+        },
+        {
+          "coverage": "unobserved",
+          "month": 5,
+          "year": 2023
+        },
+        {
+          "coverage": "unobserved",
+          "month": 6,
+          "year": 2023
+        },
+        {
+          "coverage": "unobserved",
+          "month": 7,
+          "year": 2023
+        },
+        {
+          "coverage": "unobserved",
+          "month": 8,
+          "year": 2023
+        },
+        {
+          "coverage": "unobserved",
+          "month": 9,
+          "year": 2023
+        },
+        {
+          "coverage": "partial boundary",
+          "month": 10,
+          "year": 2023
+        },
+        {
+          "coverage": "observed",
+          "month": 11,
+          "year": 2023
+        },
+        {
+          "coverage": "observed",
+          "month": 12,
+          "year": 2023
+        },
+        {
+          "coverage": "observed",
+          "month": 1,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 2,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 3,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 4,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 5,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 6,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 7,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 8,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 9,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 10,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 11,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 12,
+          "year": 2024
+        },
+        {
+          "coverage": "observed",
+          "month": 1,
+          "year": 2025
+        },
+        {
+          "coverage": "observed",
+          "month": 2,
+          "year": 2025
+        },
+        {
+          "coverage": "observed",
+          "month": 3,
+          "year": 2025
+        },
+        {
+          "coverage": "observed",
+          "month": 4,
+          "year": 2025
+        },
+        {
+          "coverage": "observed",
+          "month": 5,
+          "year": 2025
+        },
+        {
+          "coverage": "observed",
+          "month": 6,
+          "year": 2025
+        },
+        {
+          "coverage": "observed",
+          "month": 7,
+          "year": 2025
+        },
+        {
+          "coverage": "observed",
+          "month": 8,
+          "year": 2025
+        },
+        {
+          "coverage": "observed",
+          "month": 9,
+          "year": 2025
+        },
+        {
+          "coverage": "observed",
+          "month": 10,
+          "year": 2025
+        },
+        {
+          "coverage": "observed",
+          "month": 11,
+          "year": 2025
+        },
+        {
+          "coverage": "observed",
+          "month": 12,
+          "year": 2025
+        }
+      ],
+      "date_range": [
+        2016,
+        2025
+      ],
+      "files_sha256": {
+        "inspection-coverage.png": "6adab1b3b8bf9a3a8d8992603ef91cb5a5f85010b98b5c575778b84851ec1ca7",
+        "inspection-coverage.svg": "78ac89187ab3f90da05c4df3fe18c63ed53083d7c4ccf445e1ac9a1972fa83e4"
+      },
+      "filters": {
+        "dimension": null,
+        "source": "inspection",
+        "state": null
+      },
+      "geographic_scope": "National; all recorded jurisdiction codes",
+      "id": "inspection-coverage",
+      "research_question": "Which inspection months are present?",
+      "source": "calendar.csv",
+      "title": "Inspection observation calendar",
+      "unit": "Source/month observation status"
+    },
+    {
+      "aggregation": "Sum national Census-matched crash records by current POWER_UNITS bin, keeping zero and missing separate.",
+      "caption": "Matched crash records by fleet size, 2016\u20132025. Sum national Census-matched crash records by current POWER_UNITS bin, keeping zero and missing separate. Current Census attributes are not historical fleet sizes; excluded events remain outside this comparison. Snapshot 0fd4457bc8bf379f1e197b83505228f388b15cb926c6fc4fdf5c4697b18ea57a.",
+      "caveat": "Current Census attributes are not historical fleet sizes; excluded events remain outside this comparison.",
+      "data": [
+        {
+          "label": "0",
+          "value": 16940
+        },
+        {
+          "label": "1",
+          "value": 199484
+        },
+        {
+          "label": "2-5",
+          "value": 231391
+        },
+        {
+          "label": "6-20",
+          "value": 242495
+        },
+        {
+          "label": "21-100",
+          "value": 268105
+        },
+        {
+          "label": "101+",
+          "value": 486781
+        },
+        {
+          "label": "Missing",
+          "value": 24
+        }
+      ],
+      "date_range": [
+        2016,
+        2025
+      ],
+      "files_sha256": {
+        "matched-fleet.png": "3076d01ae3ce727641dd56c697ae65aee4bc779c366da0d1f05771cc8f1b0435",
+        "matched-fleet.svg": "79c7863fb8ffbe294e4fc37606f7c72df6fb5855ed7e417c2bc0dc86ae2f7051"
+      },
+      "filters": {
+        "dimension": "fleet",
+        "source": "crash",
+        "state": null
+      },
+      "geographic_scope": "National; all recorded jurisdiction codes",
+      "id": "matched-fleet",
+      "research_question": "Which current fleet groups account for matched crash records?",
+      "source": "carriers.csv",
+      "title": "Matched crash records by fleet size",
+      "unit": "Retained crash records"
+    },
+    {
+      "aggregation": "Sum national matched crash records by current CARRIER_OPERATION; preserve missing and other codes.",
+      "caption": "Matched crash records by operation, 2016\u20132025. Sum national matched crash records by current CARRIER_OPERATION; preserve missing and other codes. Fleet and operation are alternative dimensions of the same matched population; never add their totals. Snapshot 0fd4457bc8bf379f1e197b83505228f388b15cb926c6fc4fdf5c4697b18ea57a.",
+      "caveat": "Fleet and operation are alternative dimensions of the same matched population; never add their totals.",
+      "data": [
+        {
+          "label": "A \u00b7 Interstate",
+          "value": 1197577
+        },
+        {
+          "label": "B \u00b7 Intrastate hazardous materials",
+          "value": 94
+        },
+        {
+          "label": "C \u00b7 Intrastate non-hazardous",
+          "value": 244753
+        },
+        {
+          "label": "Missing",
+          "value": 2796
+        }
+      ],
+      "date_range": [
+        2016,
+        2025
+      ],
+      "files_sha256": {
+        "matched-operation.png": "146ea8d22b69934e72ac1d3147784d51c89b1713dc4e9e1d1380431bbfc5477c",
+        "matched-operation.svg": "ab7a034fe18a2e40b87e79b8f675f2d21b229438e8728c4a1aad11183c38416b"
+      },
+      "filters": {
+        "dimension": "operation",
+        "source": "crash",
+        "state": null
+      },
+      "geographic_scope": "National; all recorded jurisdiction codes",
+      "id": "matched-operation",
+      "research_question": "Which current operating classes account for matched records?",
+      "source": "carriers.csv",
+      "title": "Matched crash records by operation",
+      "unit": "Retained crash records"
+    },
+    {
+      "aggregation": "Sum retained records independently for matched, unmatched and unidentified categories.",
+      "caption": "Crash records by Census linkage, 2016\u20132025. Sum retained records independently for matched, unmatched and unidentified categories. Unmatched means a usable DOT absent from Census; unidentified means no usable DOT. Neither proves unsafe operation. Snapshot 0fd4457bc8bf379f1e197b83505228f388b15cb926c6fc4fdf5c4697b18ea57a.",
+      "caveat": "Unmatched means a usable DOT absent from Census; unidentified means no usable DOT. Neither proves unsafe operation.",
+      "data": [
+        {
+          "label": "matched",
+          "value": 1445220
+        },
+        {
+          "label": "unmatched",
+          "value": 22154
+        },
+        {
+          "label": "unidentified",
+          "value": 401579
+        }
+      ],
+      "date_range": [
+        2016,
+        2025
+      ],
+      "files_sha256": {
+        "crash-linkage.png": "88fe4005429fc1ad760b9a2926a048533c827c211d2e1b1cef2856909d9cb0eb",
+        "crash-linkage.svg": "8cc7037582769cadce959e544fbe6711771b355c0536cfa8915660e14e86de6e"
+      },
+      "filters": {
+        "dimension": null,
+        "source": "crash",
+        "state": null
+      },
+      "geographic_scope": "National; all recorded jurisdiction codes",
+      "id": "crash-linkage",
+      "research_question": "How much crash activity links to the Census?",
+      "source": "activity.csv",
+      "title": "Crash records by Census linkage",
+      "unit": "Retained crash records"
+    }
+  ],
+  "snapshot": {
+    "coverage": {
+      "crash": {
+        "max": "2025-12-31",
+        "min": "2016-01-01",
+        "unobserved_month_count": 0
+      },
+      "inspection": {
+        "max": "2025-12-31",
+        "min": "2023-10-30",
+        "unobserved_month_count": 93
+      }
+    },
+    "id": "0fd4457bc8bf379f1e197b83505228f388b15cb926c6fc4fdf5c4697b18ea57a",
+    "inputs": {
+      "census": "69b0436f9b36a3fa9f0351ae562f972976378a962b47ab63ad3b1f1e8a82cd00",
+      "crash": "7bc632006f33f29b9b4337ba156f442c858838c192a036c70813f5507d1c03a6",
+      "inspection": "aae81c53662b7765af38fba500be87e4e65853a9c19d73a1aa3bc4e1728386a5"
+    },
+    "parquet_sha256": {
+      "carrier_safety_2016_2025": "f1ae3219b530daf11820c9221ae5f2c209dd18d0b90fea2254577733fe7c77bd",
+      "monthly_activity": "ccd000f329c5e4bb59a1096b5259825b7ddd9e6c4057718eb5da4875e165f5a5"
+    },
+    "period": [
+      2016,
+      2025
+    ],
+    "run_date": "2026-11-02"
+  },
+  "verification_sha256": "afe81161fb16b84385208cbb9975fb3b47f87d88b38cce43e989d6f9635f3046",
+  "version": 1
+}
