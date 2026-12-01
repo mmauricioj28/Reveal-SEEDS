@@ -52,6 +52,13 @@ def snapshot_metadata(run_dir, receipt_path):
     check(period == receipt["period_requested"], "Review receipt and run periods differ")
     check(validation["checks_passed"] is True and receipt["checks_passed"] is True and
           validation == receipt["reconciliation"], "Run reconciliation differs from the approved receipt")
+    for key in ("integrated_carrier_years", "event_union_carrier_years", "integrated_distinct_carriers"):
+        check(type(validation[key]) is int and validation[key] >= 0, f"Invalid reconciliation count: {key}")
+    for source in SOURCES:
+        for key in (*[s + "_records" for s in STATUSES], "monthly_records", "integrated_records",
+                    "retained_linkable_records"):
+            check(type(validation[source][key]) is int and validation[source][key] >= 0,
+                  f"Invalid reconciliation count: {source}.{key}")
     inputs = {}
     for source in ("census", *SOURCES):
         value = metadata["inputs"][source]["sha256"]
@@ -160,6 +167,18 @@ def extract(con, paths, period, validation):
         ) AS attributes(dimension,category)
         WHERE census_matched = 1 GROUP BY 1,2,3 ORDER BY 1,2,3
         """, CARRIER_FIELDS)
+    grouped = Counter()
+    for row in carriers:
+        for field in ("carrier_years", "crash_records", "inspection_records"):
+            grouped[row["year"], row["dimension"], field] += row[field]
+    matched_years = dict(con.execute("SELECT YEAR,count(*) FROM integrated WHERE census_matched=1 GROUP BY YEAR").fetchall())
+    for year in range(period[0], period[1] + 1):
+        for dimension in ("fleet", "operation"):
+            check(grouped[year, dimension, "carrier_years"] == matched_years.get(year, 0),
+                  f"{year} {dimension}: carrier-years do not reconcile")
+            for source in SOURCES:
+                check(grouped[year, dimension, source + "_records"] == by_year[year, source, "matched"],
+                      f"{year} {dimension}: matched {source} records do not reconcile")
     for row in carriers:
         for source in SOURCES:
             if (row["year"], source) not in observed:
@@ -175,9 +194,12 @@ def calendar_rows(activity, period, coverage):
     for source in SOURCES:
         observed = sorted((y, m) for s, y, m in months if s == source)
         limits = coverage[source]
-        check((period[1] - period[0] + 1) * 12 - len(observed) == limits["unobserved_month_count"],
+        check(type(limits["unobserved_month_count"]) is int and
+              (period[1] - period[0] + 1) * 12 - len(observed) == limits["unobserved_month_count"],
               f"Missing-month count disagrees with {source} coverage")
         if observed:
+            check(all(isinstance(limits[k], str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", limits[k])
+                      for k in ("min", "max")), f"{source} coverage requires ISO calendar dates")
             first, last = (date.fromisoformat(limits[k]) for k in ("min", "max"))
             check(first <= last and observed[0] == (first.year, first.month)
                   and observed[-1] == (last.year, last.month), f"Date bounds disagree with {source} coverage")
@@ -197,23 +219,22 @@ def calendar_rows(activity, period, coverage):
 
 
 def export(run_dir: Path, receipt: Path, output_dir: Path) -> None:
-    run_dir, output_dir = Path(run_dir), Path(output_dir)
+    run_dir, receipt, output_dir = Path(run_dir), Path(receipt), Path(output_dir)
     if output_dir.exists():
         raise FileExistsError(f"Choose a new export directory: {output_dir}")
     paths = {name: run_dir / (name + ".parquet") for name in ("monthly_activity", "carrier_safety_2016_2025")}
-    before = {k: p.stat() for k, p in paths.items()}
+    documents = {"run_metadata": run_dir / "run_metadata.json",
+                 "integration_validation": run_dir / "integration_validation.json", "receipt": receipt}
+    inputs = {**paths, **documents}
+    before = {name: digest(path) for name, path in inputs.items()}
     try:
-        snapshot, validation = snapshot_metadata(run_dir, Path(receipt))
+        snapshot, validation = snapshot_metadata(run_dir, receipt)
         with duckdb.connect() as con:
             activity, carriers = extract(con, paths, snapshot["period"], validation)
         coverage = calendar_rows(activity, snapshot["period"], snapshot["coverage"])
     except (KeyError, TypeError) as exc:
         raise ValueError(f"Incomplete or invalid run receipt: {exc}") from exc
-    snapshot["parquet_sha256"] = {k: digest(p) for k, p in paths.items()}
-    for name, path in paths.items():
-        after = path.stat()
-        check((before[name].st_size, before[name].st_mtime_ns) == (after.st_size, after.st_mtime_ns),
-              f"{path.name} changed during export")
+    snapshot["parquet_sha256"] = {name: before[name] for name in paths}
     snapshot["id"] = hashlib.sha256(json.dumps(snapshot, sort_keys=True).encode()).hexdigest()
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output_dir.parent) as tmp:
@@ -228,6 +249,16 @@ def export(run_dir: Path, receipt: Path, output_dir: Path) -> None:
         payload = {"version": 1, "snapshot": snapshot, "activity": activity, "carriers": carriers}
         (stage / "dashboard.json").write_text(json.dumps(payload, separators=(",", ":"), sort_keys=True) + "\n",
                                               encoding="utf-8", newline="\n")
+        files = {path.name: {"sha256": digest(path), "bytes": path.stat().st_size}
+                 for path in sorted(stage.iterdir())}
+        for name, records in (("activity", activity), ("carriers", carriers), ("calendar", coverage)):
+            files[name + ".csv"]["rows"] = len(records)
+        manifest = {"version": 1, "snapshot_id": snapshot["id"], "files": files,
+                    "input_documents_sha256": {name: before[name] for name in documents}}
+        (stage / "manifest.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n",
+                                             encoding="utf-8", newline="\n")
+        for name, path in inputs.items():
+            check(digest(path) == before[name], f"{path.name} changed during export")
         stage.rename(output_dir)
 
 

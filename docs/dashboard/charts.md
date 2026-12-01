@@ -12,6 +12,8 @@ The viewer answers two questions for the research team and the Rutgers/Reveal au
 
 `dashboard.json` carries the browser aggregates and run identity. Source hashes describe the three raw inputs. Parquet hashes identify the two files actually consumed. The original receipt records raw hashes and reconciliation totals. Keep the exported fingerprint with figures used in the paper so another reviewer can identify the same run.
 
+`manifest.json` additionally fingerprints the published files, byte sizes and CSV row counts, plus the three input documents. The independent raw audit binds to that manifest digest. Presentation generation requires both the same source snapshot and the exact audited manifest, preventing reuse of a successful audit with modified aggregates. The browser keeps its version 1 payload contract and validates date bounds, coverage, unique aggregate keys, safe counts and matched-carrier reconciliation before opening the controls.
+
 The input activity grain also includes `REPORT_STATE` and `match_status`. For crashes the exporter collapses reporting jurisdictions within the same crash location. For inspections it uses the reporting jurisdiction carried by the upstream table. These location fields differ from the principal office state in the Census. No event location is inferred from a carrier address. Each retained crash ID or inspection ID contributes to its own source once, according to the integration rules. A collision can involve several commercial vehicles. Neither file establishes the number of trips or miles traveled.
 
 ## Views

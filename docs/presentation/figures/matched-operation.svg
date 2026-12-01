@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="486pt" viewBox="0 0 864 486" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 486
+L 864 486
+L 864 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 293.76 369.36
+L 820.8 369.36
+L 820.8 106.92
+L 293.76 106.92
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 293.76 118.849091
+L 715.392 118.849091
+L 715.392 169.076842
+L 293.76 169.076842
+z
+" clip-path="url(#pdcf2b7f6fc)" style="fill: #087163"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 293.76 181.63378
+L 293.793095 181.63378
+L 293.793095 231.861531
+L 293.76 231.861531
+z
+" clip-path="url(#pdcf2b7f6fc)" style="fill: #087163"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 293.76 244.418469
+L 379.930406 244.418469
+L 379.930406 294.64622
+L 293.76 294.64622
+z
+" clip-path="url(#pdcf2b7f6fc)" style="fill: #087163"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 293.76 307.203158
+L 294.74439 307.203158
+L 294.74439 357.430909
+L 293.76 357.430909
+z
+" clip-path="url(#pdcf2b7f6fc)" style="fill: #087163"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m7cebfee572" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7cebfee572" x="293.76" y="369.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="293.76" y="385.477188" transform="rotate(-0 293.76 385.477188)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m7cebfee572" x="434.588356" y="369.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="434.588356" y="385.477188" transform="rotate(-0 434.588356 385.477188)">400,000</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m7cebfee572" x="575.416712" y="369.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="575.416712" y="385.477188" transform="rotate(-0 575.416712 385.477188)">800,000</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m7cebfee572" x="716.245068" y="369.36" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="716.245068" y="385.477188" transform="rotate(-0 716.245068 385.477188)">1,200,000</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="557.28" y="401.478125" transform="rotate(-0 557.28 401.478125)">Census-matched crash records</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <defs>
+       <path id="m9d8ce59714" d="M 0 0
+L -3.5 0
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9d8ce59714" x="293.76" y="143.962967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end" x="286.76" y="148.52156" transform="rotate(-0 286.76 148.52156)">A · Interstate</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m9d8ce59714" x="293.76" y="206.747656" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end" x="286.76" y="211.306718" transform="rotate(-0 286.76 211.306718)">B · Intrastate hazardous materials</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m9d8ce59714" x="293.76" y="269.532344" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end" x="286.76" y="274.091407" transform="rotate(-0 286.76 274.091407)">C · Intrastate non-hazardous</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m9d8ce59714" x="293.76" y="332.317033" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end" x="286.76" y="336.876096" transform="rotate(-0 286.76 336.876096)">Missing</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 293.76 369.36
+L 293.76 106.92
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 293.76 369.36
+L 820.8 369.36
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="715.392" y="146.560623" transform="rotate(-0 715.392 146.560623)">  1,197,577</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="293.793095" y="209.345312" transform="rotate(-0 293.793095 209.345312)">  94</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="379.930406" y="272.130001" transform="rotate(-0 379.930406 272.130001)">  244,753</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="294.74439" y="334.91469" transform="rotate(-0 294.74439 334.91469)">  2,796</text>
+   </g>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 23px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #193436" x="69.12" y="46.636406" transform="rotate(-0 69.12 46.636406)">Matched crash records by operation</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485e60" x="69.12" y="68.04" transform="rotate(-0 69.12 68.04)">FMCSA · 2016–2025 · national extract · matched records only</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485e60" x="69.12" y="437.4" transform="rotate(-0 69.12 437.4)">Current Census operation; same matched population as fleet comparison.</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485e60" x="69.12" y="464.13" transform="rotate(-0 69.12 464.13)">Snapshot 0fd4457bc8bf379f1e197b83505228f388b15cb926c6fc4fdf5c4697b18ea57a</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdcf2b7f6fc">
+   <rect x="293.76" y="106.92" width="527.04" height="262.44"/>
+  </clipPath>
+ </defs>
+</svg>
